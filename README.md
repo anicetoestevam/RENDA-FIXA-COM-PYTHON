@@ -105,3 +105,10 @@ O HTML precisa de internet para exibir os **13 diagramas do Apêndice A**, carre
 - Comitê de Basileia. *Basel III: A global regulatory framework*. BIS, 2011.
 
 A lista completa está no capítulo de referências do e-book.
+
+
+## 📜 Licença e Atribuição
+
+Material desenvolvido a partir de bibliografias, sendo destinado exclusivamente para fins educacionais e de capacitação profissional.
+
+---
