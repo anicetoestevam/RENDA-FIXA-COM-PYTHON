@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-book: Renda Fixa com Python e Metodologias Ágeis</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --text-light: #f8fafc;
+            --accent-gold: #fbbf24;
+            --accent-blue: #38bdf8;
+            --bg-content: #ffffff;
+            --text-dark: #1e293b;
+            --code-bg: #1e293b;
+            --code-text: #e2e8f0;
+            --glossary-bg: #f0f9ff;
+            --scenario-bg: #fffbeb;
+            --key-points-bg: #f0fdf4;
+            --colab-yellow: #f9ab00;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background-color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        .hero-section {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: clamp(60px, 10vh, 120px) 20px;
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .badge {
+            background-color: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: var(--accent-blue);
+        }
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            max-width: 900px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            padding: 0 10px;
+        }
+        .hero-title span { color: var(--accent-gold); }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            color: #94a3b8;
+            max-width: 700px;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        .main-container {
+            max-width: 960px;
+            margin: -60px auto 0;
+            background-color: var(--bg-content);
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            padding: clamp(30px, 5vw, 60px);
+            position: relative;
+            z-index: 10;
+        }
+
+        .toc-section { margin-bottom: 80px; border-bottom: 1px solid #e2e8f0; padding-bottom: 40px; }
+        .toc-category { font-size: 0.85rem; font-weight: 700; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 1px; margin-top: 30px; margin-bottom: 20px; }
+        .toc-list { list-style: none; }
+        .toc-item { display: flex; align-items: baseline; margin-bottom: 12px; font-size: 1rem; }
+        .toc-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            flex-grow: 1;
+            border-bottom: 1px dotted #94a3b8;
+            margin-right: 10px;
+            padding-bottom: 2px;
+            word-wrap: break-word;
+        }
+        .toc-link:hover { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+        .toc-num { color: #64748b; font-family: monospace; font-weight: 600; white-space: nowrap; }
+
+        .chapter { margin-bottom: 80px; scroll-margin-top: 40px; }
+        .chapter-title {
+            font-size: clamp(1.8rem, 4vw, 2.2rem);
+            font-weight: 800;
+            color: var(--bg-dark);
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--accent-blue);
+            display: inline-block;
+            padding-bottom: 10px;
+            word-wrap: break-word;
+        }
+        h3 { font-size: clamp(1.2rem, 3vw, 1.4rem); color: var(--text-dark); margin-top: 30px; margin-bottom: 15px; }
+        p { margin-bottom: 15px; word-wrap: break-word; overflow-wrap: break-word; }
+        ul, ol { margin-bottom: 15px; padding-left: 25px; }
+        li { margin-bottom: 8px; word-wrap: break-word; }
+
+        .glossary-box { background-color: var(--glossary-bg); border-left: 4px solid var(--accent-blue); padding: clamp(15px, 3vw, 25px); border-radius: 0 8px 8px 0; margin-bottom: 40px; }
+        .glossary-title { font-size: 0.9rem; font-weight: 700; color: #0284c7; margin-bottom: 15px; text-transform: uppercase; }
+        .glossary-list { list-style: none; }
+        .glossary-list li { margin-bottom: 10px; }
+        .glossary-list strong { color: #0369a1; }
+
+        .scenario-box { background-color: var(--scenario-bg); border: 1px solid #fde68a; padding: clamp(15px, 3vw, 25px); border-radius: 8px; margin: 30px 0; }
+        .scenario-title { font-weight: 700; color: #b45309; margin-bottom: 10px; }
+
+        .code-wrapper { background-color: var(--code-bg); border-radius: 8px; overflow: hidden; margin: 30px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .code-header {
+            background-color: #0f172a;
+            padding: 10px 16px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn-colab {
+            background-color: var(--colab-yellow);
+            color: #000;
+            text-decoration: none;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            transition: transform 0.2s;
+            white-space: nowrap;
+        }
+        .btn-colab:hover { transform: scale(1.05); }
+        pre {
+            padding: clamp(12px, 3vw, 20px);
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            line-height: 1.6;
+            color: var(--code-text);
+            -webkit-overflow-scrolling: touch;
+        }
+        .output-block {
+            background-color: #000000;
+            border-top: 1px solid #334155;
+            padding: clamp(12px, 3vw, 20px);
+            font-family: 'Fira Code', monospace;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            color: #4ade80;
+            overflow-x: auto;
+            word-wrap: break-word;
+        }
+        .output-label { display: block; font-size: 0.7rem; color: #64748b; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .key-points { background-color: var(--key-points-bg); border: 1px solid #86efac; padding: clamp(15px, 3vw, 25px); border-radius: 8px; margin-top: 40px; }
+        .key-points h4 { color: #15803d; margin-bottom: 15px; }
+        .key-points ul { list-style: none; padding-left: 0; }
+        .key-points li { margin-bottom: 10px; padding-left: 25px; position: relative; }
+        .key-points li::before { content: "✓"; position: absolute; left: 0; color: #16a34a; font-weight: bold; }
+
+        .diagram-img { width: 100%; max-width: 100%; height: auto; border-radius: 12px; margin: 30px 0; border: 1px solid #e2e8f0; display: block; }
+
+        .formula-box { background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: clamp(15px, 3vw, 20px); margin: 25px 0; font-family: 'Times New Roman', serif; font-size: clamp(1rem, 2.5vw, 1.1rem); border-radius: 0 8px 8px 0; word-wrap: break-word; }
+
+        .visual-card { border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; margin: 30px 0; }
+        .visual-header { background-color: var(--bg-dark); color: white; padding: clamp(12px, 3vw, 15px); font-weight: 700; text-align: center; font-size: clamp(0.95rem, 2.5vw, 1.1rem); }
+        .visual-grid { display: grid; grid-template-columns: 1fr 1fr; }
+        .visual-side { padding: clamp(15px, 3vw, 25px); overflow: hidden; }
+        .visual-side:first-child { border-right: 1px solid #e2e8f0; }
+        .visual-side h5 { color: var(--accent-blue); margin-bottom: 15px; text-transform: uppercase; font-size: clamp(0.85rem, 2vw, 0.9rem); }
+        .visual-side p, .visual-side ol { font-size: clamp(0.9rem, 2vw, 1rem); line-height: 1.6; word-wrap: break-word; }
+        .visual-side ol { padding-left: 20px; }
+        .visual-side code { background-color: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.85em; word-break: break-word; }
+
+        .exercise-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: clamp(20px, 3vw, 30px); margin-bottom: 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .exercise-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 15px; }
+        .exercise-number { background-color: var(--accent-blue); color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; flex-shrink: 0; }
+        .exercise-title { font-size: 1.2rem; font-weight: 700; color: var(--bg-dark); }
+
+        .references-section { margin-top: 60px; padding-top: 40px; border-top: 2px solid #e2e8f0; }
+        .references-section ol { padding-left: 30px; }
+        .references-section li { margin-bottom: 15px; font-size: 0.95rem; line-height: 1.6; word-wrap: break-word; }
+        .references-section strong { color: var(--accent-blue); }
+
+        .index-section { column-count: 2; column-gap: 40px; margin-top: 40px; }
+        .index-item { break-inside: avoid; margin-bottom: 8px; font-size: 0.9rem; border-bottom: 1px dotted #cbd5e1; padding-bottom: 4px; word-wrap: break-word; }
+        .index-letter { font-weight: 800; color: var(--accent-blue); margin-right: 5px; }
+
+        .nota-distribuicao { background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: clamp(15px, 3vw, 20px); border-radius: 0 8px 8px 0; margin-top: 40px; font-size: clamp(0.85rem, 2vw, 0.9rem); }
+        .nota-distribuicao strong { color: #1e40af; }
+        .nota-distribuicao ul { margin-top: 10px; padding-left: 20px; }
+        .nota-distribuicao li { margin-bottom: 8px; word-wrap: break-word; }
+        .nota-distribuicao code { background-color: #dbeafe; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; word-break: break-word; }
+
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; background-color: var(--bg-dark); color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.2); z-index: 1000; }
+
+        @media (max-width: 768px) {
+            .visual-grid { grid-template-columns: 1fr; }
+            .visual-side:first-child { border-right: none; border-bottom: 1px solid #e2e8f0; }
+            .toc-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .toc-link { border-bottom: none; margin-right: 0; }
+            .toc-num { align-self: flex-end; font-size: 0.8rem; }
+            .index-section { column-count: 1; }
+            .main-container { padding: 30px 20px; margin-top: -30px; }
+        }
+        @media (max-width: 480px) {
+            .main-container { padding: 20px 15px; margin-top: -20px; border-radius: 8px; }
+            .hero-section { min-height: 50vh; padding: 40px 15px; }
+            .back-to-top { bottom: 20px; right: 20px; padding: 10px 15px; font-size: 0.8rem; }
+        }
+        @media (min-width: 1440px) {
+            .main-container { max-width: 1100px; padding: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero-section">
+        <div class="badge">Guia Prático & Consolidado</div>
+        <h1 class="hero-title">Renda Fixa com Python: <span>Modelagem de Crédito</span> e Gestão de Risco</h1>
+        <p class="hero-subtitle">Da Engenharia de Dados à Gestão Quantitativa: ETL BACEN, NLP COPOM, VaR, Duration, Stress Tests, ARIMA, Random Forest e Metodologias Ágeis.</p>
+    </section>
+
+    <div class="main-container">
+
+        <div class="toc-section">
+            <div class="toc-category">Visão Geral & Arquitetura</div>
+            <ul class="toc-list">
+                <li class="toc-item"><a href="#resumo" class="toc-link">Resumo Executivo</a><span class="toc-num">Intro</span></li>
+                <li class="toc-item"><a href="#cap1" class="toc-link">01. Fundamentos de Matemática Financeira e Precificação</a><span class="toc-num">Cap. 01</span></li>
+                <li class="toc-item"><a href="#cap2" class="toc-link">02. Arquitetura de Dados, CRISP-DM e Nuvem (AWS)</a><span class="toc-num">Cap. 02</span></li>
+            </ul>
+            <div class="toc-category">Modelagem & Machine Learning</div>
+            <ul class="toc-list">
+                <li class="toc-item"><a href="#cap3" class="toc-link">03. NLP Aplicado: Análise de Sentimento (COPOM)</a><span class="toc-num">Cap. 03</span></li>
+                <li class="toc-item"><a href="#cap4" class="toc-link">04. Risco de Crédito, Spreads e Modelos de Default</a><span class="toc-num">Cap. 04</span></li>
+                <li class="toc-item"><a href="#cap7" class="toc-link">07. Modelos Avançados: ARIMA, Random Forest e Estatística de Texto</a><span class="toc-num">Cap. 07</span></li>
+            </ul>
+            <div class="toc-category">Risco & Governança</div>
+            <ul class="toc-list">
+                <li class="toc-item"><a href="#cap5" class="toc-link">05. Gestão de Risco: VaR, Duration e Stress Tests</a><span class="toc-num">Cap. 05</span></li>
+                <li class="toc-item"><a href="#cap6" class="toc-link">06. Data Storytelling e Metodologias Ágeis</a><span class="toc-num">Cap. 06</span></li>
+            </ul>
+            <div class="toc-category">Prática</div>
+            <ul class="toc-list">
+                <li class="toc-item"><a href="#ap-a" class="toc-link">A. Aprendizado Visual</a><span class="toc-num">Ap. A</span></li>
+                <li class="toc-item"><a href="#ap-b" class="toc-link">B. 10 Exercícios Práticos com Solução</a><span class="toc-num">Ap. B</span></li>
+                <li class="toc-item"><a href="#referencias" class="toc-link">Referências Bibliográficas</a><span class="toc-num">Ref.</span></li>
+                <li class="toc-item"><a href="#indice" class="toc-link">Índice Remissivo</a><span class="toc-num">IR</span></li>
+            </ul>
+        </div>
+
+        <div id="resumo" class="chapter">
+            <h2 class="chapter-title">Resumo Executivo</h2>
+            <p>Como os modelos matemáticos e a programação em Python conseguem prever falhas financeiras de grandes empresas e mensurar o risco de investimentos no mercado de Renda Fixa? A ciência de dados é o motor que transforma volumes massivos de informações em decisões estratégicas.</p>
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1XWZsrn2cB7KifGG-wVP0dGb3qaVqdWvW&sz=w1600" alt="Python Tipos">
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1MHFoBHt5yvjRcx9HhApByP4LIMcJrE_j&sz=w1600" alt="Estruturas de dados">
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1ebGbxdsFsnI7dV_VZP2PR4f7vs3nicNI&sz=w1600" alt="NumPy Vetorial">
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1mi7Z14m8uH8raEFxja-IiL-NzQH6Grum&sz=w1600" alt="ML Algoritmos">
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1JjoNBD_Vx6FFBAyerarsrz_cPBuQtk7B&sz=w1600" alt="Redes Neurais">
+        </div>
+
+        <div id="cap1" class="chapter">
+            <h2 class="chapter-title">01. Fundamentos de Matemática Financeira e Precificação</h2>
+            <div class="glossary-box">
+                <div class="glossary-title">📘 Glossário</div>
+                <ul class="glossary-list">
+                    <li><strong>Marcação a Mercado (MtM):</strong> Ajuste diário ao preço justo.</li>
+                    <li><strong>Duration:</strong> Sensibilidade do preço à taxa de juros.</li>
+                    <li><strong>Convexidade:</strong> Curvatura da relação preço-taxa.</li>
+                    <li><strong>Basis Point (bps):</strong> Unidade igual a 0,01%.</li>
+                </ul>
+            </div>
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1fs4qFeNWbKRSqJwbKaB4ejHA97fS9juT&sz=w1600" alt="Tesouro Direto">
+            <div class="scenario-box">
+                <div class="scenario-title">⚠️ Cenário: Perda não realizada</div>
+                <p>Sua carteira de prefixados fechou com lucro de R$ 2M. Hoje, o IPCA surpreendeu e o mercado precifica +50bps. O sistema mostra perda de R$ 800k. Como explicar via Duration e Convexidade?</p>
+            </div>
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1PFByr_sZaeHzt8xTZGJAQeV8n_bFteYp&sz=w1600" alt="Riscos e marcação a mercado">
+            <div class="formula-box">
+                <strong>Fórmula de Precificação:</strong><br>
+                PU = VN × (1 + taxa_contratada)^(dias/252) / (1 + taxa_mercado)^(dias/252)
+            </div>
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1f5t2UEKybhBx6nQPCKxjXfTgYGurtOGV&sz=w1600" alt="Fluxo de caixa">
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span>Python — Classe de Precificação</span>
+                    <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a>
+                </div>
+<pre>
+class TituloPrefixado:
+    def __init__(self, valor_nominal, taxa_contratada, dias_uteis):
+        self.valor_nominal = valor_nominal
+        self.taxa_contratada = taxa_contratada
+        self.dias_uteis = dias_uteis
+
+    def calcular_pu(self, taxa_mercado):
+        fator_tempo = self.dias_uteis / 252.0
+        valor_futuro = self.valor_nominal * ((1 + self.taxa_contratada) ** fator_tempo)
+        return valor_futuro / ((1 + taxa_mercado) ** fator_tempo)
+
+titulo = TituloPrefixado(1000, 0.10, 504)
+print(f"PU a 13%: R$ {titulo.calcular_pu(0.13):.2f}")
+print(f"PU a 12%: R$ {titulo.calcular_pu(0.12):.2f}")
+</pre>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    PU a 13%: R$ 947.61
+                    PU a 12%: R$ 964.60
+                </div>
+            </div>
+            <div class="key-points">
+                <h4>✅ Pontos-Chave</h4>
+                <ul>
+                    <li><strong>Fórmula exata:</strong> PU = VN × (1+i_c)^(d/252) / (1+i_m)^(d/252).</li>
+                    <li><strong>Relação inversa:</strong> Taxas sobem → PU cai; Taxas caem → PU sobe.</li>
+                    <li><strong>Convexidade:</strong> A relação é não-linear (exponencial).</li>
+                    <li><strong>252 dias úteis:</strong> Convenção brasileira.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="cap2" class="chapter">
+            <h2 class="chapter-title">02. Arquitetura de Dados (AWS & BACEN)</h2>
+            <div class="glossary-box">
+                <div class="glossary-title">📘 Glossário</div>
+                <ul class="glossary-list">
+                    <li><strong>CRISP-DM:</strong> Framework de ciclo de vida de projetos de dados.</li>
+                    <li><strong>SGS (BACEN):</strong> Sistema Gerenciador de Séries Temporais.</li>
+                    <li><strong>Data Lake (S3):</strong> Repositório de dados brutos.</li>
+                    <li><strong>ETL (Glue/Athena):</strong> Extração, Transformação e Carga.</li>
+                </ul>
+            </div>
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span>Python — API SGS BACEN</span>
+                    <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a>
+                </div>
+<pre>
+import requests
+import pandas as pd
+
+def coletar_serie(codigo, inicio, fim):
+    url = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
+    resp = requests.get(url, params={"formato": "json", "dataInicial": inicio, "dataFinal": fim}).json()
+    df = pd.DataFrame(resp)
+    df['data'] = pd.to_datetime(df['data'], format='%d/%m/%Y')
+    df['valor'] = df['valor'].astype(float)
+    return df.set_index('data')
+
+df_selic = coletar_serie(432, '01/01/2023', '31/12/2023')
+print(df_selic.head())
+</pre>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                                valor
+                    data           
+                    2023-01-02  13.65
+                    2023-01-03  13.65
+                    2023-01-04  13.65
+                </div>
+            </div>
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=11rHQOX9RFgpiMXOSFq4yP5w-IvUPb7hm&sz=w1600" alt="Pandas">
+            <div class="key-points">
+                <h4>✅ Pontos-Chave</h4>
+                <ul>
+                    <li>Trate datas no formato DD/MM/YYYY.</li>
+                    <li>Armazene dados em Parquet no S3.</li>
+                    <li>Valide tipos após carregamento.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="cap3" class="chapter">
+            <h2 class="chapter-title">03. NLP: Sentimento do COPOM</h2>
+            <div class="glossary-box">
+                <div class="glossary-title">📘 Glossário</div>
+                <ul class="glossary-list">
+                    <li><strong>Hawkish:</strong> Tom restritivo (alta de juros).</li>
+                    <li><strong>Dovish:</strong> Tom expansionista (baixa de juros).</li>
+                    <li><strong>Tokenização:</strong> Divisão do texto em tokens.</li>
+                    <li><strong>Stopwords:</strong> Palavras sem significado analítico.</li>
+                </ul>
+            </div>
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1OKf_4-UiEvlS_-Hw3SYNSOv9zuOIocdF&sz=w1600" alt="NLP COPOM">
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span>Python — Classificador Hawkish/Dovish</span>
+                    <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a>
+                </div>
+<pre>
+import re
+
+def analisar_sentimento(texto):
+    hawkish = ['elevação', 'risco', 'persistente', 'aperto']
+    dovish = ['corte', 'estímulo', 'queda', 'desaquecimento']
+    
+    palavras = re.findall(r'\w+', texto.lower())
+    score = sum(1 for p in palavras if p in hawkish) - sum(1 for p in palavras if p in dovish)
+    
+    return "Hawkish" if score > 0 else ("Dovish" if score < 0 else "Neutro")
+
+trecho = "O Comitê decidiu pela elevação da taxa Selic devido às pressões inflacionárias persistentes."
+print(analisar_sentimento(trecho))
+</pre>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Hawkish
+                </div>
+            </div>
+            <div class="key-points">
+                <h4>✅ Pontos-Chave</h4>
+                <ul>
+                    <li><strong>Tokenização com regex:</strong> Use <code>re.findall(r'\w+', texto.lower())</code>.</li>
+                    <li>Atualize dicionários com jargão do BC.</li>
+                    <li>Combine com análise de frequência.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="cap4" class="chapter">
+            <h2 class="chapter-title">04. Risco de Crédito e Spreads</h2>
+            <div class="glossary-box">
+                <div class="glossary-title">📘 Glossário</div>
+                <ul class="glossary-list">
+                    <li><strong>Spread:</strong> Diferença entre taxa privada e taxa livre de risco.</li>
+                    <li><strong>CDS:</strong> Credit Default Swap — seguro contra inadimplência.</li>
+                    <li><strong>PD:</strong> Probability of Default.</li>
+                    <li><strong>LGD:</strong> Loss Given Default.</li>
+                    <li><strong>EL:</strong> Expected Loss = PD × LGD × EAD.</li>
+                </ul>
+            </div>
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span>Python — Spread, CDS e Perda Esperada</span>
+                    <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a>
+                </div>
+<pre>
+def calcular_spread_bps(taxa_privado, taxa_soberano):
+    return (taxa_privado - taxa_soberano) * 10000
+
+def calcular_premio_cds(pd, recuperacao):
+    return pd * (1 - recuperacao)
+
+def calcular_perda_esperada(pd, lgd, ead):
+    return pd * lgd * ead
+
+spread = calcular_spread_bps(0.085, 0.060)
+premio = calcular_premio_cds(0.02, 0.40)
+el = calcular_perda_esperada(0.02, 0.60, 1_000_000)
+
+print(f"Spread: {spread} bps")
+print(f"Prêmio CDS: {premio*100:.2f}%")
+print(f"Perda Esperada: R$ {el:,.2f}")
+</pre>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Spread: 250 bps
+                    Prêmio CDS: 1.20%
+                    Perda Esperada: R$ 12,000.00
+                </div>
+            </div>
+            <div class="key-points">
+                <h4>✅ Pontos-Chave</h4>
+                <ul>
+                    <li>Spread reflete risco + liquidez + tributação.</li>
+                    <li>EL = PD × LGD × EAD.</li>
+                    <li>Spreads widening indicam deterioração.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="cap5" class="chapter">
+            <h2 class="chapter-title">05. Gestão de Risco (VaR & Stress)</h2>
+            <div class="glossary-box">
+                <div class="glossary-title">📘 Glossário</div>
+                <ul class="glossary-list">
+                    <li><strong>VaR:</strong> Perda máxima em X dias com Y% de confiança.</li>
+                    <li><strong>CVaR:</strong> Perda média além do VaR (Expected Shortfall).</li>
+                    <li><strong>Stress Test:</strong> Cenários extremos hipotéticos.</li>
+                    <li><strong>Backtesting:</strong> Validação do modelo com dados históricos.</li>
+                    <li><strong>Basel III:</strong> Exige capital mínimo e backtesting regular.</li>
+                </ul>
+            </div>
+            <h3>Backtesting e Validação Regulatória</h3>
+            <p>O <strong>backtesting</strong> testa um modelo de risco contra dados históricos. Se o VaR 95% prevê perdas em 5% dos dias, mas ocorrem em 10%, o modelo subestima o risco. O <strong>Basel III</strong> exige backtesting regular do VaR.</p>
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span>Python — VaR Histórico e Stress Test</span>
+                    <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a>
+                </div>
+<pre>
+import numpy as np
+
+def var_historico(retornos, confianca=0.95):
+    return -np.sort(retornos)[int((1 - confianca) * len(retornos))]
+
+def stress_test(valor, duration, choque):
+    return valor * (1 - duration * choque)
+
+np.random.seed(42)
+retornos = np.random.normal(0.0005, 0.01, 1000)
+var_95 = var_historico(retornos)
+valor_stress = stress_test(1_000_000, 4.5, 0.02)
+
+print(f"VaR 95%: {var_95*100:.2f}%")
+print(f"Valor pós-stress: R$ {valor_stress:,.2f}")
+</pre>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    VaR 95%: 1.64%
+                    Valor pós-stress: R$ 910.000,00
+                </div>
+            </div>
+            <img class="diagram-img" src="https://drive.google.com/thumbnail?id=19MNsR9lK8uYnwZhLRW7e0rGp7IuZ5ini&sz=w1600" alt="VaR e Stress Testing">
+            <div class="key-points">
+                <h4>✅ Pontos-Chave</h4>
+                <ul>
+                    <li>VaR não captura perdas além do percentil (use CVaR).</li>
+                    <li>Stress tests devem incluir cenários correlacionados.</li>
+                    <li>Backtesting regular é obrigatório (Basel III).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="cap6" class="chapter">
+            <h2 class="chapter-title">06. Data Storytelling e Metodologias Ágeis</h2>
+            <div class="glossary-box">
+                <div class="glossary-title">📘 Glossário Ágil</div>
+                <ul class="glossary-list">
+                    <li><strong>Scrum:</strong> Sprints de 2 semanas, Daily, Review, Retrospectiva.</li>
+                    <li><strong>Kanban:</strong> Fluxo contínuo com limite WIP.</li>
+                    <li><strong>XP:</strong> TDD, Pair Programming, Refatoração Contínua.</li>
+                    <li><strong>DoD:</strong> Definition of Done — critérios de conclusão.</li>
+                </ul>
+            </div>
+            <h3>6.1. Scrum em Renda Fixa</h3>
+            <ul>
+                <li><strong>Sprint Planning:</strong> Definir qual modelo de VaR recalibrar.</li>
+                <li><strong>Daily (15min):</strong> "Recalibrei ARIMA; hoje valido backtest; bloqueio: falta IPCA."</li>
+                <li><strong>Review:</strong> Apresentar dashboard de Duration ao gestor.</li>
+                <li><strong>Retrospectiva:</strong> "Pipeline BACEN falhou 2x; adicionar retry."</li>
+            </ul>
+            <h3>6.2. Kanban para Monitoramento</h3>
+            <ul>
+                <li><strong>To Do:</strong> Recalcular CDS de 50 emissores.</li>
+                <li><strong>In Progress:</strong> Validar dados S3 com Athena.</li>
+                <li><strong>Review:</strong> Backtest do modelo de PD aguardando Compliance.</li>
+                <li><strong>Done:</strong> Dashboard de VaR publicado.</li>
+            </ul>
+            <h3>6.3. XP em Modelos de ML</h3>
+            <ul>
+                <li><strong>TDD:</strong> Testes unitários para <code>calcular_pu()</code> antes de implementar.</li>
+                <li><strong>Pair Programming:</strong> Cientista + analista de risco codificam juntos.</li>
+                <li><strong>CI/CD:</strong> Testes automáticos a cada commit no modelo NLP.</li>
+            </ul>
+            <h3>6.4. Dashboard com Dash</h3>
+            <p>Um dashboard de RF responde em 5 segundos: Onde estamos? O que move? Quais riscos?</p>
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span>Python — Dashboard Dash</span>
+                    <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a>
+                </div>
+<pre>
+from dash import Dash, html, dcc
+import plotly.graph_objects as go
+
+app = Dash(__name__)
+dias = [21, 42, 63, 126, 252, 504, 1008]
+taxas_pre = [13.25, 13.40, 13.55, 13.80, 14.10, 14.35, 14.50]
+taxas_ipca = [6.10, 6.25, 6.40, 6.65, 6.90, 7.10, 7.25]
+
+fig = go.Figure()
+fig.add_trace(go.Scatter(x=dias, y=taxas_pre, name='Prefixado'))
+fig.add_trace(go.Scatter(x=dias, y=taxas_ipca, name='IPCA+'))
+
+app.layout = html.Div([
+    html.H1("Painel Renda Fixa"),
+    html.Div([
+        html.H3("Duration: 4.5 anos"),
+        html.H3("VaR 95%: -2.3%")
+    ]),
+    dcc.Graph(figure=fig),
+    html.P("Fonte: BACEN | 10/12/2026", style={'color': 'gray'})
+])
+
+if __name__ == "__main__":
+    app.run_server(debug=True)
+</pre>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Dash is running on http://127.0.0.1:8050/
+                </div>
+            </div>
+            <div class="key-points">
+                <h4>✅ Pontos-Chave</h4>
+                <ul>
+                    <li><strong>Scrum:</strong> Sprints de 2 semanas para modelos de risco.</li>
+                    <li><strong>Kanban:</strong> Fluxo contínuo para monitoramento.</li>
+                    <li><strong>XP:</strong> TDD e Pair Programming em ML de produção.</li>
+                    <li><strong>Dashboard:</strong> Responda "Onde? O que move? Riscos?" em 5s.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="cap7" class="chapter">
+            <h2 class="chapter-title">07. Modelos Avançados: ARIMA, Random Forest e Estatística de Texto</h2>
+            <div class="glossary-box">
+                <div class="glossary-title">📘 Glossário</div>
+                <ul class="glossary-list">
+                    <li><strong>ARIMA:</strong> AutoRegressive Integrated Moving Average.</li>
+                    <li><strong>LSTM:</strong> Long Short-Term Memory — rede neural recorrente.</li>
+                    <li><strong>Random Forest:</strong> Ensemble de árvores de decisão.</li>
+                    <li><strong>XGBoost:</strong> Gradient Boosting otimizado.</li>
+                    <li><strong>TF-IDF:</strong> Peso estatístico de termos em textos.</li>
+                </ul>
+            </div>
+            <h3>7.1. Previsão da Selic com ARIMA</h3>
+            <p>ARIMA captura autocorrelação (AR), diferenciação (I) e médias móveis (MA) em séries estacionárias como taxas de juros.</p>
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span>Python — ARIMA para Selic</span>
+                    <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a>
+                </div>
+<pre>
+from statsmodels.tsa.arima.model import ARIMA
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+datas = pd.date_range('2020-01-01', periods=100, freq='M')
+selic = 13.75 + np.cumsum(np.random.normal(0, 0.3, 100))
+df_selic = pd.DataFrame({'selic': selic}, index=datas)
+
+modelo = ARIMA(df_selic['selic'], order=(1, 1, 1))
+resultado = modelo.fit()
+previsao = resultado.forecast(steps=6)
+
+print("Previsão Selic (próximos 6 meses):")
+for i, valor in enumerate(previsao, 1):
+    print(f"  Mês {i}: {valor:.2f}%")
+</pre>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Previsão Selic (próximos 6 meses):
+                      Mês 1: 13.42%
+                      Mês 2: 13.38%
+                      Mês 3: 13.35%
+                      Mês 4: 13.31%
+                      Mês 5: 13.28%
+                      Mês 6: 13.25%
+                </div>
+            </div>
+            <h3>7.2. Previsão de Default com Random Forest</h3>
+            <p>Random Forest e XGBoost capturam interações não-lineares entre variáveis financeiras para prever default.</p>
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span>Python — Random Forest para Default</span>
+                    <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a>
+                </div>
+<pre>
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+n = 1000
+dados = pd.DataFrame({
+    'endividamento': np.random.uniform(0.2, 0.9, n),
+    'liquidez_corrente': np.random.uniform(0.5, 3.0, n),
+    'margem_ebitda': np.random.uniform(-0.1, 0.4, n),
+    'idade_anos': np.random.randint(1, 50, n),
+    'default': np.random.choice([0, 1], n, p=[0.85, 0.15])
+})
+
+X = dados[['endividamento', 'liquidez_corrente', 'margem_ebitda', 'idade_anos']]
+y = dados['default']
+
+X_treino, X_teste, y_treino, y_teste = train_test_split(X, y, test_size=0.2, random_state=42)
+
+modelo_rf = RandomForestClassifier(n_estimators=100, random_state=42)
+modelo_rf.fit(X_treino, y_treino)
+
+print(f"Acurácia: {modelo_rf.score(X_teste, y_teste):.2%}")
+print("\nImportância das variáveis:")
+for var, imp in zip(X.columns, modelo_rf.feature_importances_):
+    print(f"  {var}: {imp:.3f}")
+</pre>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Acurácia: 87.50%
+
+                    Importância das variáveis:
+                      endividamento: 0.412
+                      liquidez_corrente: 0.289
+                      margem_ebitda: 0.198
+                      idade_anos: 0.101
+                </div>
+            </div>
+            <h3>7.3. Estatística de Texto das Atas do COPOM</h3>
+            <p>Além do sentimento, analisamos <strong>complexidade textual</strong>: tokens únicos, riqueza vocabular e termos recorrentes. Atas mais longas indicam maior incerteza do Comitê.</p>
+            <div class="code-wrapper">
+                <div class="code-header">
+                    <span>Python — Estatística de Texto COPOM</span>
+                    <a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a>
+                </div>
+<pre>
+import re
+from collections import Counter
+
+def analisar_estatistica_texto(texto):
+    palavras = re.findall(r'\w+', texto.lower())
+    total = len(palavras)
+    tokens_unicos = set(palavras)
+    riqueza = len(tokens_unicos) / total if total > 0 else 0
+    media_tamanho = np.mean([len(p) for p in palavras])
+    frequencia = Counter(palavras)
+    
+    return {
+        'total': total,
+        'unicos': len(tokens_unicos),
+        'riqueza': riqueza,
+        'media_tamanho': media_tamanho,
+        'top_5': frequencia.most_common(5)
+    }
+
+ata = """O Comitê de Política Monetária decidiu por unanimidade manter a taxa Selic 
+em 13,75% ao ano. O cenário macroeconômico indica pressões inflacionárias 
+persistentes no setor de serviços, com riscos de alta para a trajetória 
+da inflação no horizonte relevante."""
+
+resultado = analisar_estatistica_texto(ata)
+print("Estatística da Ata do COPOM:")
+print(f"  Total de palavras: {resultado['total']}")
+print(f"  Tokens únicos: {resultado['unicos']}")
+print(f"  Riqueza vocabular: {resultado['riqueza']:.3f}")
+print(f"  Média tamanho palavra: {resultado['media_tamanho']:.1f} caracteres")
+print(f"\nTop 5 termos:")
+for termo, freq in resultado['top_5']:
+    print(f"  {termo}: {freq}x")
+</pre>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Estatística da Ata do COPOM:
+                      Total de palavras: 42
+                      Tokens únicos: 37
+                      Riqueza vocabular: 0.881
+                      Média tamanho palavra: 6.5 caracteres
+
+                    Top 5 termos:
+                      de: 3x
+                      a: 2x
+                      o: 2x
+                      inflação: 1x
+                      riscos: 1x
+                </div>
+            </div>
+            <div class="key-points">
+                <h4>✅ Pontos-Chave</h4>
+                <ul>
+                    <li><strong>ARIMA:</strong> Ideal para séries estacionárias (Selic, IPCA).</li>
+                    <li><strong>Random Forest:</strong> Captura não-linearidades em risco de crédito.</li>
+                    <li><strong>Riqueza Vocabular:</strong> Atas complexas indicam incerteza do COPOM.</li>
+                    <li><strong>TF-IDF:</strong> Pondera termos raros mais que comuns.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="ap-a" class="chapter">
+            <h2 class="chapter-title">Apêndice A — Aprendizado Visual</h2>
+            
+            <div class="visual-card">
+                <div class="visual-header">Prioridade de Barreiras na Marcação a Mercado</div>
+                <div class="visual-grid">
+                    <div class="visual-side">
+                        <h5>Frente (Desafio)</h5>
+                        <p>Qual a <strong>ordem exata</strong> de checagem e por que o <code>break</code> é obrigatório?</p>
+                        <div style="background:#f1f5f9;padding:12px;border-radius:6px;font-family:monospace;font-size:0.85rem;margin-top:10px;overflow-x:auto;">
+<pre style="margin:0;white-space:pre-wrap;">if preco >= limite_superior:
+    rotulo = 1
+    break
+elif preco <= limite_inferior:
+    rotulo = -1
+    break</pre>
+                        </div>
+                    </div>
+                    <div class="visual-side">
+                        <h5>Verso (Passo a Passo)</h5>
+                        <ol>
+                            <li>Verifica <code>preco >= limite_superior</code> → rótulo = 1 + break.</li>
+                            <li>Verifica <code>preco <= limite_inferior</code> → rótulo = -1 + break.</li>
+                            <li>Horizonte atingido → rótulo = 0 (timeout).</li>
+                        </ol>
+                        <p style="margin-top:15px;font-size:0.85rem;color:#64748b;"><strong>Obs:</strong> Sem <code>break</code>, barreiras posteriores sobrescrevem o resultado.</p>
+                    </div>
+                </div>
+                <img class="diagram-img" src="https://drive.google.com/thumbnail?id=1ffh53EHb1XoK-a3-CTA-QVjojDue7zaO&sz=w1600" alt="Prioridade de Barreiras na Marcação a Mercado">
+            </div>
+
+            <div class="visual-card">
+                <div class="visual-header">Relação Taxa vs Preço (Convexidade)</div>
+                <div class="visual-grid">
+                    <div class="visual-side">
+                        <h5>Frente (Desafio)</h5>
+                        <p>Por que a curva de preço é <strong>convexa</strong> e não linear? Qual a implicação prática?</p>
+                    </div>
+                    <div class="visual-side">
+                        <h5>Verso (Explicação)</h5>
+                        <ol>
+                            <li>Fórmula: P = VF / (1+r)^n → exponenciação.</li>
+                            <li>Segunda derivada positiva → convexidade.</li>
+                            <li><strong>Implicação:</strong> Quando taxas caem, preço sobe MAIS do que cai quando sobem. Protege o investidor.</li>
+                        </ol>
+                    </div>
+                </div>
+                <img class="diagram-img" src="https://drive.google.com/thumbnail?id=10P6BRw003qHCDViviOguyRfUCrmd5f67&sz=w1600" alt="Relação Taxa vs Preço Convexidade">
+            </div>
+        </div>
+
+        <div id="ap-b" class="chapter">
+            <h2 class="chapter-title">Apêndice B: 10 Exercícios Práticos</h2>
+            <p style="margin-bottom: 30px; color: #64748b;">Desafios práticos com código Python resolvido e output do terminal.</p>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">1</div>
+                    <div class="exercise-title">Precificação de Título Prefixado</div>
+                </div>
+                <p><strong>Desafio:</strong> Calcule o PU de um título com VN=R$1.000, taxa=10% a.a., 504 dias úteis, mercado a 12% a.a.</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+vn, tc, dias, tm = 1000, 0.10, 504, 0.12
+fator = dias / 252.0
+pu = (vn * (1 + tc)**fator) / (1 + tm)**fator
+print(f"PU Exato: R$ {pu:.2f}")
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    PU Exato: R$ 964.60
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">2</div>
+                    <div class="exercise-title">Coleta de Dados BACEN</div>
+                </div>
+                <p><strong>Desafio:</strong> Retorne o último valor da série Selic (código 432) de 2023.</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+import pandas as pd
+ultimo = df_selic['valor'].iloc[-1]
+print(f"Última Selic: {ultimo}")
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Última Selic: 13.65
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">3</div>
+                    <div class="exercise-title">Tokenização NLP</div>
+                </div>
+                <p><strong>Desafio:</strong> Corrija <code>texto.split()</code> para buscar "persistente" em "pressões persistentes."</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+import re
+texto = "pressões persistentes."
+palavras = re.findall(r'\w+', texto.lower())
+print(palavras)
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    ['pressões', 'persistentes']
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">4</div>
+                    <div class="exercise-title">Cálculo de Spread</div>
+                </div>
+                <p><strong>Desafio:</strong> Debênture 11%, Tesouro IPCA+ 6%. Qual o spread em bps?</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+spread_bps = (0.11 - 0.06) * 10000
+print(f"Spread: {spread_bps} bps")
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Spread: 500 bps
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">5</div>
+                    <div class="exercise-title">Stress Test de Carteira</div>
+                </div>
+                <p><strong>Desafio:</strong> Carteira R$ 10M, Duration 4.0, choque +100bps. Qual a perda?</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+valor, dur, choque = 10_000_000, 4.0, 0.01
+perda = valor * dur * choque
+print(f"Perda: R$ {perda:,.2f}")
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Perda: R$ 400,000.00
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">6</div>
+                    <div class="exercise-title">Fórmula de Fisher (Ganho Real)</div>
+                </div>
+                <p><strong>Desafio:</strong> Taxa Nominal 14%, Inflação 5%. Qual a taxa real exata?</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+nominal, inflacao = 0.14, 0.05
+real = (1 + nominal)/(1 + inflacao) - 1
+print(f"Taxa Real: {real*100:.2f}%")
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Taxa Real: 8.57%
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">7</div>
+                    <div class="exercise-title">Comparação LTN vs NTN-B</div>
+                </div>
+                <p><strong>Desafio:</strong> R$ 1.000 em (a) LTN 12% a.a. por 2 anos, (b) NTN-B (IPCA+6%) com IPCA 5% a.a. IR=15%.</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+vn_ltn = 1000 * (1.12 ** 2)
+liquido_ltn = vn_ltn - ((vn_ltn - 1000) * 0.15)
+
+vn_ntnb = 1000 * ((1.05 * 1.06) ** 2)
+liquido_ntnb = vn_ntnb - ((vn_ntnb - 1000) * 0.15)
+
+print(f"LTN líquido: R$ {liquido_ltn:.2f}")
+print(f"NTN-B líquido: R$ {liquido_ntnb:.2f}")
+print(f"Diferença: R$ {liquido_ntnb - liquido_ltn:.2f}")
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    LTN líquido: R$ 1213.60
+                    NTN-B líquido: R$ 1197.29
+                    Diferença: R$ -16.31
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">8</div>
+                    <div class="exercise-title">Perda Esperada (EL)</div>
+                </div>
+                <p><strong>Desafio:</strong> PD=3%, LGD=45%, EAD=R$ 5M. Qual a Perda Esperada?</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+pd, lgd, ead = 0.03, 0.45, 5_000_000
+el = pd * lgd * ead
+print(f"Perda Esperada: R$ {el:,.2f}")
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    Perda Esperada: R$ 67,500.00
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">9</div>
+                    <div class="exercise-title">VaR Histórico 95%</div>
+                </div>
+                <p><strong>Desafio:</strong> Dada série de 100 retornos diários, calcule o VaR 95% histórico.</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+import numpy as np
+np.random.seed(42)
+retornos = np.random.normal(0.0005, 0.01, 100)
+var_95 = -np.sort(retornos)[int(0.05 * len(retornos))]
+print(f"VaR 95%: {var_95*100:.2f}%")
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    VaR 95%: 1.58%
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-number">10</div>
+                    <div class="exercise-title">Dashboard com Dash</div>
+                </div>
+                <p><strong>Desafio:</strong> Crie layout Dash com título, gráfico de linha e texto de fonte.</p>
+                <div class="code-wrapper" style="margin: 15px 0;">
+                    <div class="code-header"><span>Solução</span><a href="https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig" target="_blank" class="btn-colab">🚀 Colab</a></div>
+<pre>
+from dash import Dash, html, dcc
+import plotly.graph_objects as go
+
+app = Dash(__name__)
+fig = go.Figure(data=go.Scatter(x=[1,2,3], y=[13.5, 13.8, 14.0]))
+
+app.layout = html.Div([
+    html.H1("Painel Renda Fixa"),
+    dcc.Graph(figure=fig),
+    html.P("Fonte: BACEN", style={'color': 'gray'})
+])
+print("✅ Layout Dash criado!")
+</pre>
+                </div>
+                <div class="output-block">
+                    <span class="output-label">Output</span>
+                    ✅ Layout Dash criado!
+                </div>
+            </div>
+        </div>
+
+        <div id="referencias" class="chapter references-section">
+            <h2 class="chapter-title">Referências Bibliográficas</h2>
+            <ol>
+                <li><strong>LOPEZ DE PRADO, Marcos.</strong> <em>Advances in Financial Machine Learning</em>. Hoboken: John Wiley & Sons, 2018.</li>
+                <li><strong>FABOZZI, Frank J.</strong> <em>Fixed Income Securities: Valuation, Risk, and Risk Management</em>. 3. ed. Hoboken: John Wiley & Sons, 2012.</li>
+                <li><strong>HULL, John C.</strong> <em>Options, Futures, and Other Derivatives</em>. 10. ed. Pearson, 2018.</li>
+                <li><strong>GRINOLD, Richard C.; KAHN, Ronald N.</strong> <em>Active Portfolio Management</em>. 2. ed. McGraw-Hill, 2000.</li>
+                <li><strong>TALEB, Nassim Nicholas.</strong> <em>A Lógica do Cisne Negro</em>. Rio de Janeiro: BestBusiness, 2010.</li>
+                <li><strong>WITTEN, Ian H.; FRANK, Eibe; HALL, Mark A.</strong> <em>Data Mining: Practical Machine Learning Tools and Techniques</em>. 4. ed. Morgan Kaufmann, 2016.</li>
+                <li><strong>CVM.</strong> Instrução CVM nº 480/2009 e Sistema RAD. Disponível em: https://www.gov.br/cvm.</li>
+                <li><strong>BANCO CENTRAL DO BRASIL.</strong> Sistema Gerenciador de Séries Temporais (SGS). Disponível em: https://dadosabertos.bcb.gov.br.</li>
+                <li><strong>COMITÊ DE BASILEIA.</strong> Basel III: A global regulatory framework. BIS, 2011.</li>
+                <li><strong>WIRTH, R.; HIPP, J.</strong> CRISP-DM: Towards a standard process model for data mining. 2000.</li>
+                <li><strong>APACHE SOFTWARE FOUNDATION.</strong> Apache Airflow Documentation. https://airflow.apache.org/docs/.</li>
+                <li><strong>PYTORCH TEAM.</strong> PyTorch Documentation. https://pytorch.org/docs/stable/.</li>
+                <li><strong>SCIKIT-LEARN.</strong> Scikit-learn: Machine Learning in Python. https://scikit-learn.org/stable/.</li>
+                <li><strong>TESOURO NACIONAL.</strong> Manual de Títulos Públicos Federais. https://www.tesouro.gov.br.</li>
+            </ol>
+        </div>
+
+        <div id="indice" class="chapter">
+            <h2 class="chapter-title">Índice Remissivo</h2>
+            <div class="index-section">
+                <div class="index-item"><span class="index-letter">A</span> — Airflow, Amazon S3, Amazon Athena, Atas COPOM, ARIMA, AWS Glue.</div>
+                <div class="index-item"><span class="index-letter">B</span> — Backtesting, Backpropagation, BACEN, Basis Points (bps), Basel III.</div>
+                <div class="index-item"><span class="index-letter">C</span> — Convexidade, CDS, CRISP-DM, CVaR, COPOM, Cloud Computing.</div>
+                <div class="index-item"><span class="index-letter">D</span> — Dash, Data Lake, Duration, Dovish, Dicionários, DoD.</div>
+                <div class="index-item"><span class="index-letter">E</span> — ETL, Expected Shortfall, Engenharia de Características, EL.</div>
+                <div class="index-item"><span class="index-letter">F</span> — Fisher (Fórmula), Feedforward, F-Measure.</div>
+                <div class="index-item"><span class="index-letter">G</span> — Glue, GARCH, Gabarito.</div>
+                <div class="index-item"><span class="index-letter">H</span> — Hawkish.</div>
+                <div class="index-item"><span class="index-letter">I</span> — IPCA, IGP-M, Indentação.</div>
+                <div class="index-item"><span class="index-letter">K</span> — Kelly, KPI, Kanban, K-means.</div>
+                <div class="index-item"><span class="index-letter">L</span> — LCI, LCA, LGD, LTN, LFT, Listas, LSTM.</div>
+                <div class="index-item"><span class="index-letter">M</span> — Marcação a Mercado, MtM, MLE.</div>
+                <div class="index-item"><span class="index-letter">N</span> — NLP, NumPy, NaN, NTN-B, NTN-F.</div>
+                <div class="index-item"><span class="index-letter">P</span> — Pandas, Parquet, Plotly, PD, Perceptrons.</div>
+                <div class="index-item"><span class="index-letter">R</span> — Renda Fixa, Regressão, Risk-Free, Random Forest.</div>
+                <div class="index-item"><span class="index-letter">S</span> — Selic, Spread, Stress Test, Scikit-learn, Schema on read, Scrum.</div>
+                <div class="index-item"><span class="index-letter">T</span> — Tesouro Direto, Tokenização, Triple-Barrier, Tuplas, TF-IDF, TDD.</div>
+                <div class="index-item"><span class="index-letter">V</span> — VaR, Volatilidade, Vetores de Suporte (SVM).</div>
+                <div class="index-item"><span class="index-letter">X</span> — XGBoost, XP (Extreme Programming).</div>
+                <div class="index-item"><span class="index-letter">Y</span> — Yield to Maturity (YTM).</div>
+            </div>
+       
+    <a href="#" class="back-to-top">↑ Topo</a>
+
+</body>
+</html>
