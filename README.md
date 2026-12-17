@@ -7,10 +7,11 @@ E-book interativo e exercícios práticos de **renda fixa aplicada ao setor banc
 ## Conteúdo do repositório
 
 ```
-renda-fixa/
+Documentos/
+└── Exercicios_renda_fixa_e_variavel.ipynb   # notebook com os códigos e exercícios
+└── renda-fixa-completo.html                 # e-book interativo (abrir no navegador)
 ├── README.md
-├── renda-fixa-completo.html                 # e-book interativo (abrir no navegador)
-└── exercicios_renda_fixa_e_variavel.ipynb   # notebook com os códigos e exercícios
+
 ```
 
 > O notebook é **compartilhado** com o repositório de Renda Variável e tem duas partes. Neste repositório, use a **Parte 1: Renda Fixa**. A Parte 2 (Renda Variável) pertence ao repositório complementar.
