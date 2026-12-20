@@ -14,7 +14,7 @@ Documentos/
 
 ```
 
-> O notebook é **compartilhado** com o repositório de Renda Variável e tem duas partes. Neste repositório, use a **Parte 1: Renda Fixa**. A Parte 2 (Renda Variável) pertence ao repositório complementar.
+> O notebook é **compartilhado** com o repositório de Renda Variável e tem duas partes. Neste repositório, use a **Parte 1: Renda Fixa**. A Parte 2 (Renda Variável) pertence ao repositório complementar (https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig).
 
 ## O que o e-book cobre
 
@@ -104,6 +104,7 @@ O HTML precisa de internet para exibir os **13 diagramas do Apêndice A**, carre
 - Banco Central do Brasil. *Sistema Gerenciador de Séries Temporais (SGS)*: <https://dadosabertos.bcb.gov.br>
 - Tesouro Nacional. *Manual de Títulos Públicos Federais*: <https://www.tesouro.gov.br>
 - Comitê de Basileia. *Basel III: A global regulatory framework*. BIS, 2011.
+- Materiais da XPE.
 
 A lista completa está no capítulo de referências do e-book.
 
