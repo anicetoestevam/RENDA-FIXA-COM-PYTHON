@@ -16,6 +16,18 @@ Documentos/
 
 > O notebook é **compartilhado** com o repositório de Renda Variável e tem duas partes. Neste repositório, use a **Parte 1: Renda Fixa**. A Parte 2 (Renda Variável) pertence ao repositório complementar (https://colab.research.google.com/drive/1_Xo4jA1FPHimTtn55uAiQcEodQ0Gbaig).
 
+
+## Links de outros repositórios similares
+
+| Recurso | Link |
+| :--- | :--- |
+| **Analista de Mercado (Indicadores)** | Aplicativo ([streamlit.app](https://github.com/anicetoestevam/ANALISTA-MERCADO)) |
+| **Renda Variável** | Renda Variável com Python ([GitHub](https://github.com/anicetoestevam/RENDA-VARIAVEL-PYTHON)) |
+| **Finanças Quantitativas** | Fórmulas e aplicações ([GitHub](https://github.com/anicetoestevam/FINANCAS-QUANTITATIVAS))|
+
+
+---
+
 ## O que o e-book cobre
 
 | Cap. | Tema | Código no notebook |
